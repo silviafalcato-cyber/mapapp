@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>Códigos</title><body style="font:16px sans-serif;max-width:640px;margin:20px auto"><h2>Códigos de acesso</h2>
+<form method="post" action="/admin?key={{key}}">Quantos <input name="n" value="1" size="2"> Nota (ex. nome do cliente) <input name="nota"> <button>Criar</button></form>
+<table border="1" cellpadding="6" style="margin-top:16px;border-collapse:collapse"><tr><th>Código</th><th>Nota</th><th>Estado</th></tr>{% for k,v in c.items()|reverse %}<tr><td><b>{{k}}</b></td><td>{{v.nota}}</td><td>{{ 'usado '+v.usado if v.usado else 'livre' }}</td></tr>{% endfor %}</table></body>
