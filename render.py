@@ -6,7 +6,7 @@ def render(files,D,out_pdf,titulo='O Livro Akáshico Sagrado',workdir=None):
         os.makedirs(f'{wd}/{sub}',exist_ok=True)
     css=open(f'{HERE}/style.css').read().replace('@@TITULO@@',H.escape(titulo.upper()))
     open(f'{wd}/style.css','w').write(css)
-    for f in os.listdir(f'{HERE}/img'): shutil.copy(f'{HERE}/img/{f}',f'{wd}/img/')
+    for f in (os.listdir(f'{HERE}/img') if os.path.isdir(f'{HERE}/img') else []): shutil.copy(f'{HERE}/img/{f}',f'{wd}/img/')
     chunks=[]
     for fn,t in sorted(files):
         res=[];prev=''
