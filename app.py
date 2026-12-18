@@ -47,7 +47,7 @@ def run(jid,p,ctx,aud,code):
         G.gerar(p,ctx,aud,out,dry=DRY,progress=lambda i,t,x:J.update(i=i,t=t,txt=x),work=f'{DATA}/jobs/{jid}_w')
         J['ok']=True
     except Exception as ex:
-        app.logger.exception('falhou'); J['erro']='Algo correu mal ao escrever o livro. O teu código foi reposto, tenta de novo.'
+        import traceback,sys; tb=traceback.format_exc(); print(tb,file=sys.stderr,flush=True); J['erro']='Algo correu mal ao escrever o livro. O teu código foi reposto, tenta de novo. Detalhe técnico: '+tb.strip().splitlines()[-1][:300]
         with lock:
             c=load()
             if code in c: c[code]['usado']=None; save(c)
