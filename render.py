@@ -25,6 +25,6 @@ def render(files,D,out_pdf,titulo='O Livro Akáshico Sagrado',workdir=None):
     open(f'{wd}/doc.html','w').write(f'<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>{e(titulo)}</title><link rel="stylesheet" href="style.css"></head><body>{cover}{body}</body></html>')
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        b=pw.chromium.launch(); pg=b.new_page(); pg.goto(f'file://{wd}/doc.html'); pg.wait_for_timeout(800)
+        b=pw.chromium.launch(args=['--no-sandbox','--disable-dev-shm-usage']); pg=b.new_page(); pg.goto(f'file://{wd}/doc.html'); pg.wait_for_timeout(800)
         pg.pdf(path=out_pdf,prefer_css_page_size=True,print_background=True); b.close()
     return out_pdf
